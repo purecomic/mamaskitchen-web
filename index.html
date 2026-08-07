@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Main Edit - Professional sound effects, transitions, overlays, and video editing assets for creators." />
+  <meta name="keywords" content="sound effects, video editing, transitions, overlays, motion graphics, background music" />
+  <title>Main Edit – Pro Video & Audio Assets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES – Design Token System
+       ============================================================ */
+    :root {
+      --bg-base:       #0a0a0f;
+      --bg-surface:    #111118;
+      --bg-card:       #16161f;
+      --bg-hover:      #1e1e2a;
+      --border:        rgba(255,255,255,0.07);
+      --border-accent: rgba(99,102,241,0.4);
+      --text-primary:  #f0f0f8;
+      --text-secondary:#9898b0;
+      --text-muted:    #5a5a70;
+      --accent:        #6366f1;      /* indigo */
+      --accent-bright: #818cf8;
+      --accent-glow:   rgba(99,102,241,0.25);
+      --green:         #22d3a0;
+      --red:           #f43f5e;
+      --amber:         #f59e0b;
+      --radius-sm:     6px;
+      --radius:        12px;
+      --radius-lg:     18px;
+      --radius-xl:     24px;
+      --shadow-card:   0 4px 24px rgba(0,0,0,0.5);
+      --shadow-glow:   0 0 40px rgba(99,102,241,0.15);
+      --font-display:  'Syne', sans-serif;
+      --font-body:     'DM Sans', sans-serif;
+      --transition:    0.2s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    input, textarea, select { font-family: inherit; }
+    img { max-width: 100%; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       UTILITY CLASSES
+       ============================================================ */
+    .sr-only { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+    .hidden  { display: none !important; }
+    .flex    { display: flex; }
+    .flex-col{ flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1  { gap: 4px; }
+    .gap-2  { gap: 8px; }
+    .gap-3  { gap: 12px; }
+    .gap-4  { gap: 16px; }
+    .gap-6  { gap: 24px; }
+    .grid   { display: grid; }
+    .text-accent { color: var(--accent-bright); }
+    .text-green  { color: var(--green); }
+    .text-red    { color: var(--red); }
+    .text-muted  { color: var(--text-muted); }
+    .text-secondary { color: var(--text-secondary); }
+    .font-display { font-family: var(--font-display); }
+    .fw-700 { font-weight: 700; }
+    .fw-800 { font-weight: 800; }
+    .text-sm { font-size: 0.85rem; }
+    .text-xs { font-size: 0.75rem; }
+    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .w-full { width: 100%; }
+    .mt-2 { margin-top: 8px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 24px; }
+
+    /* ============================================================
+       SCROLLBAR
+       ============================================================ */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-logo span.dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .nav-link:hover { color: var(--text-primary); background: var(--bg-hover); }
+    .nav-link.active { color: var(--text-primary); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .nav-search-wrap svg {
+      position: absolute;
+      left: 10px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    #nav-search {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px 7px 32px;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      width: 220px;
+      transition: var(--transition);
+      outline: none;
+    }
+    #nav-search:focus { border-color: var(--border-accent); width: 260px; }
+    #nav-search::placeholder { color: var(--text-muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-bright); transform: translateY(-1px); box-shadow: 0 4px 20px var(--accent-glow); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--border-accent); color: var(--text-primary); }
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+    }
+    .btn-danger:hover { opacity: 0.85; }
+    .btn-green {
+      background: var(--green);
+      color: #000;
+    }
+    .btn-green:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-sm { padding: 5px 12px; font-size: 0.8rem; }
+    .btn-icon {
+      padding: 7px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .btn-icon:hover { color: var(--text-primary); border-color: var(--border-accent); }
+    .avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* ============================================================
+       PAGES / VIEWS
+       ============================================================ */
+    .page { display: none; min-height: calc(100vh - 64px); }
+    .page.active { display: block; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    #page-home .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse at center, rgba(99,102,241,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(99,102,241,0.12);
+      border: 1px solid var(--border-accent);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+      margin-bottom: 24px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent-bright), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 36px;
+      font-weight: 300;
+    }
+    .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-item { text-align: center; }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: block;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Category strip */
+    .section { padding: 60px 0; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+    }
+    .cat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .cat-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+    .cat-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 10px;
+    }
+    .cat-name { font-size: 0.875rem; font-weight: 600; }
+    .cat-count { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+
+    /* ============================================================
+       ASSET GRID
+       ============================================================ */
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .asset-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .asset-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+    }
+    .asset-thumb {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .asset-cat-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .asset-card-body {
+      padding: 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .asset-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .asset-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .asset-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .asset-size { font-size: 0.75rem; color: var(--text-muted); }
+    .asset-downloads { font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+    .asset-actions { display: flex; gap: 6px; }
+    /* Waveform preview visualization */
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 28px;
+      margin-top: 8px;
+    }
+    .waveform-bar {
+      width: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      opacity: 0.6;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    .waveform-bar:nth-child(2n) { animation-delay: 0.1s; }
+    .waveform-bar:nth-child(3n) { animation-delay: 0.2s; }
+    .waveform-bar:nth-child(4n) { animation-delay: 0.3s; }
+    @keyframes wave {
+      0%,100% { transform: scaleY(0.4); }
+      50%      { transform: scaleY(1); }
+    }
+    .waveform.paused .waveform-bar { animation-play-state: paused; opacity: 0.3; }
+
+    /* ============================================================
+       FILTER BAR
+       ============================================================ */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-chip:hover { border-color: var(--border-accent); color: var(--text-primary); }
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .sort-select {
+      margin-left: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       ASSET DETAIL MODAL
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes modalIn {
+      from { opacity:0; transform: scale(0.9) translateY(20px); }
+      to   { opacity:1; transform: scale(1) translateY(0); }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .modal-close {
+      width: 32px; height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      background: var(--bg-hover);
+      transition: var(--transition);
+    }
+    .modal-close:hover { color: var(--text-primary); }
+    .modal-body { padding: 24px; }
+    .detail-thumb {
+      height: 180px;
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+    .detail-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .detail-chip {
+      background: var(--bg-hover);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .detail-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    .audio-player {
+      background: var(--bg-hover);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .play-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .play-btn:hover { background: var(--accent-bright); transform: scale(1.05); }
+    .audio-progress-wrap { flex: 1; }
+    .audio-track-name { font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; }
+    .audio-progress {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .audio-progress-bar {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+    .audio-time { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ============================================================
+       AUTH PAGES
+       ============================================================ */
+    .auth-wrap {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-card);
+    }
+    .auth-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .auth-subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 32px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      background: var(--bg-hover);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-input:focus { border-color: var(--border-accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .form-input::placeholder { color: var(--text-muted); }
+    textarea.form-input { resize: vertical; min-height: 80px; }
+    select.form-input { cursor: pointer; }
+    .form-error {
+      font-size: 0.78rem;
+      color: var(--red);
+      margin-top: 4px;
+    }
+    .form-success {
+      font-size: 0.78rem;
+      color: var(--green);
+      margin-top: 4px;
+    }
+    .auth-switch {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .auth-switch a {
+      color: var(--accent-bright);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .auth-switch a:hover { text-decoration: underline; }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* ============================================================
+       DASHBOARD
+       ============================================================ */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sidebar-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 12px 12px 4px;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .sidebar-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .sidebar-item.active { background: rgba(99,102,241,0.12); color: var(--accent-bright); }
+    .sidebar-item svg { flex-shrink: 0; }
+    .dashboard-main {
+      padding: 32px;
+      overflow-y: auto;
+    }
+    .dash-header {
+      margin-bottom: 28px;
+    }
+    .dash-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .dash-subtitle { color: var(--text-secondary); font-size: 0.875rem; margin-top: 4px; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .stat-card-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-card-value { font-family: var(--font-display); font-size: 2rem; font-weight: 800; margin-top: 6px; }
+    .stat-card-sub { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
+    .dash-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .dash-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-panel-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .dash-panel-body { padding: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--bg-hover);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-hover); }
+
+    /* ============================================================
+       ADMIN UPLOAD FORM
+       ============================================================ */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--accent);
+      background: rgba(99,102,241,0.05);
+    }
+    .upload-zone input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%; height: 100%;
+    }
+    .upload-zone-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .upload-zone-text { color: var(--text-secondary); font-size: 0.875rem; }
+
+    /* ============================================================
+       TOAST NOTIFICATIONS
+       ============================================================ */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 260px;
+      box-shadow: var(--shadow-card);
+      animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      pointer-events: all;
+    }
+    @keyframes toastIn {
+      from { opacity:0; transform: translateY(20px) scale(0.95); }
+      to   { opacity:1; transform: translateY(0) scale(1); }
+    }
+    .toast.success { border-color: rgba(34,211,160,0.3); }
+    .toast.error   { border-color: rgba(244,63,94,0.3); }
+    .toast-icon { font-size: 1.1rem; }
+    .toast-msg { font-size: 0.85rem; font-weight: 500; }
+
+    /* ============================================================
+       BADGE
+       ============================================================ */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-accent { background: rgba(99,102,241,0.15); color: var(--accent-bright); }
+    .badge-green  { background: rgba(34,211,160,0.15); color: var(--green); }
+    .badge-red    { background: rgba(244,63,94,0.15);  color: var(--red); }
+    .badge-amber  { background: rgba(245,158,11,0.15); color: var(--amber); }
+
+    /* ============================================================
+       COMMENTS SECTION
+       ============================================================ */
+    .comments-section { margin-top: 20px; }
+    .comment-item {
+      background: var(--bg-hover);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .comment-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .comment-author { font-weight: 700; color: var(--text-secondary); }
+    .comment-text { font-size: 0.85rem; }
+    .comment-form { display: flex; gap: 10px; margin-top: 14px; }
+    .comment-form input {
+      flex: 1;
+      background: var(--bg-hover);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      outline: none;
+    }
+    .comment-form input:focus { border-color: var(--border-accent); }
+
+    /* ============================================================
+       PAGE HEADER BANNERS
+       ============================================================ */
+    .page-banner {
+      background: linear-gradient(180deg, rgba(99,102,241,0.08) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0 32px;
+      margin-bottom: 32px;
+    }
+    .page-banner h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .page-banner p { color: var(--text-secondary); margin-top: 6px; }
+
+    /* ============================================================
+       EMPTY STATE
+       ============================================================ */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+    }
+    .empty-state-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.4; }
+    .empty-state p { font-size: 0.9rem; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 900px) {
+      .dashboard-layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 12px;
+        gap: 4px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .sidebar-label { display: none; }
+      .sidebar-item { padding: 7px 10px; font-size: 0.8rem; }
+      .dashboard-main { padding: 20px 16px; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 60px 0 50px; }
+      .hero-stats { gap: 20px; flex-wrap: wrap; }
+      #nav-search { display: none; }
+      .nav-links { display: none; }
+      .assets-grid { grid-template-columns: 1fr; }
+      .auth-card { padding: 28px 20px; }
+      .filter-bar { gap: 6px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--text-muted); }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* Loading spinner */
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <div class="nav-logo" onclick="navigate('home')" style="cursor:pointer">
+      <span class="dot"></span>
+      Main Edit
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" onclick="navigate('browse')">Browse</a>
+      <a class="nav-link" onclick="navigate('categories')">Categories</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-search-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" id="nav-search" placeholder="Search assets…" oninput="handleSearch(this.value)" />
+      </div>
+      <div id="nav-auth-btns">
+        <button class="btn btn-ghost btn-sm" onclick="navigate('login')">Log in</button>
+        <button class="btn btn-primary btn-sm" onclick="navigate('register')">Sign up</button>
+      </div>
+      <div id="nav-user-menu" class="hidden flex items-center gap-3">
+        <button class="btn btn-ghost btn-sm" onclick="navigate('dashboard')" id="nav-dash-btn">Dashboard</button>
+        <div class="avatar" onclick="toggleUserMenu()" id="nav-avatar">U</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ================================================================
+     TOAST CONTAINER
+================================================================ -->
+<div id="toast-container"></div>
+
+<!-- ================================================================
+     ASSET DETAIL MODAL
+================================================================ -->
+<div class="modal-overlay" id="asset-modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-inner">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Asset Details</div>
+      <button class="modal-close" onclick="closeAssetModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body"><!-- dynamic --></div>
+    <div class="modal-footer" id="modal-footer"><!-- dynamic --></div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: HOME
+================================================================ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+        Pro Assets for Creators
+      </div>
+      <h1>The complete toolkit for<br/><em>video creators</em></h1>
+      <p>Download professional sound effects, transitions, overlays, and motion graphics — all in one place.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="navigate('browse')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+          Browse Assets
+        </button>
+        <button class="btn btn-ghost" onclick="navigate('register')">Create Free Account</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-assets">0</span>
+          <span class="stat-label">Assets</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-downloads">0</span>
+          <span class="stat-label">Downloads</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-users">0</span>
+          <span class="stat-label">Creators</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">5</span>
+          <span class="stat-label">Categories</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="container">
+      <!-- Categories -->
+      <div class="section-header">
+        <h2 class="section-title">Browse by Category</h2>
+        <a style="font-size:.85rem;color:var(--accent-bright);cursor:pointer" onclick="navigate('browse')">View all →</a>
+      </div>
+      <div class="cat-grid" id="home-cats"></div>
+
+      <!-- Featured Assets -->
+      <div class="section-header mt-6" style="margin-top:48px">
+        <h2 class="section-title">Featured Assets</h2>
+        <a style="font-size:.85rem;color:var(--accent-bright);cursor:pointer" onclick="navigate('browse')">Browse all →</a>
+      </div>
+      <div class="assets-grid" id="home-assets"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2025 Main Edit. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ================================================================
+     PAGE: BROWSE
+================================================================ -->
+<div class="page" id="page-browse">
+  <div class="page-banner">
+    <div class="container">
+      <h1>Browse Assets</h1>
+      <p>Discover <span id="browse-count">0</span> professional assets for your projects</p>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:60px">
+    <div class="filter-bar" id="browse-filters"></div>
+    <div class="assets-grid" id="browse-grid"></div>
+    <div class="empty-state hidden" id="browse-empty">
+      <div class="empty-state-icon">🔍</div>
+      <p>No assets match your search. Try a different query.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: CATEGORIES
+================================================================ -->
+<div class="page" id="page-categories">
+  <div class="page-banner">
+    <div class="container">
+      <h1>Categories</h1>
+      <p>Explore our curated collection by type</p>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:60px">
+    <div class="cat-grid" id="full-cats" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: LOGIN
+================================================================ -->
+<div class="page" id="page-login">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">Main Edit</div>
+      <div class="auth-subtitle">Welcome back. Sign in to continue.</div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" type="email" id="login-email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+      </div>
+      <div id="login-error" class="form-error hidden"></div>
+      <button class="btn btn-primary w-full mt-4" onclick="doLogin()" style="justify-content:center">Sign in</button>
+      <div class="divider">or</div>
+      <div class="auth-switch">Don't have an account? <a onclick="navigate('register')">Create one →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: REGISTER
+================================================================ -->
+<div class="page" id="page-register">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">Main Edit</div>
+      <div class="auth-subtitle">Create your free account today.</div>
+      <div class="form-group">
+        <label class="form-label">Full name</label>
+        <input class="form-input" type="text" id="reg-name" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" type="email" id="reg-email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password <span class="text-muted">(min 6 chars)</span></label>
+        <input class="form-input" type="password" id="reg-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doRegister()" />
+      </div>
+      <div id="reg-error" class="form-error hidden"></div>
+      <button class="btn btn-primary w-full mt-4" onclick="doRegister()" style="justify-content:center">Create Account</button>
+      <div class="auth-switch">Already have an account? <a onclick="navigate('login')">Sign in →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: USER DASHBOARD
+================================================================ -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-label">User</div>
+      <div class="sidebar-item active" onclick="dashTab('overview',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </div>
+      <div class="sidebar-item" onclick="dashTab('downloads',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        My Downloads
+      </div>
+      <div class="sidebar-item" onclick="dashTab('profile',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
+      </div>
+      <div class="sidebar-label">Navigation</div>
+      <div class="sidebar-item" onclick="navigate('browse')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Browse Assets
+      </div>
+      <div class="sidebar-item" style="margin-top:auto;color:var(--red)" onclick="doLogout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </div>
+    </aside>
+    <!-- Main content -->
+    <main class="dashboard-main">
+      <!-- Overview tab -->
+      <div id="dash-overview">
+        <div class="dash-header">
+          <div class="dash-title" id="dash-welcome">Welcome back!</div>
+          <div class="dash-subtitle">Here's what's happening with your account.</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-card-label">Downloads</div>
+            <div class="stat-card-value" id="user-dl-count">0</div>
+            <div class="stat-card-sub">Total this account</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Available Assets</div>
+            <div class="stat-card-value" id="user-asset-count">0</div>
+            <div class="stat-card-sub">In the library</div>
+          </div>
+        </div>
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <div class="dash-panel-title">Recent Downloads</div>
+          </div>
+          <div class="dash-panel-body" id="recent-downloads-table">
+            <div class="empty-state" style="padding:30px"><div class="empty-state-icon">📁</div><p>No downloads yet. <a style="color:var(--accent-bright);cursor:pointer" onclick="navigate('browse')">Browse assets →</a></p></div>
+          </div>
+        </div>
+      </div>
+      <!-- Downloads tab -->
+      <div id="dash-downloads" class="hidden">
+        <div class="dash-header">
+          <div class="dash-title">My Downloads</div>
+          <div class="dash-subtitle">All assets you've downloaded.</div>
+        </div>
+        <div class="assets-grid" id="user-downloads-grid"></div>
+        <div class="empty-state hidden" id="user-dl-empty">
+          <div class="empty-state-icon">📭</div>
+          <p>You haven't downloaded anything yet.</p>
+        </div>
+      </div>
+      <!-- Profile tab -->
+      <div id="dash-profile" class="hidden">
+        <div class="dash-header">
+          <div class="dash-title">Profile Settings</div>
+          <div class="dash-subtitle">Manage your account information.</div>
+        </div>
+        <div class="dash-panel" style="max-width:480px">
+          <div class="dash-panel-header"><div class="dash-panel-title">Account Info</div></div>
+          <div style="padding:20px">
+            <div class="form-group">
+              <label class="form-label">Display Name</label>
+              <input class="form-input" id="profile-name" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email (read-only)</label>
+              <input class="form-input" id="profile-email" type="email" disabled style="opacity:.5" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input class="form-input" id="profile-newpass" type="password" placeholder="Leave blank to keep current" />
+            </div>
+            <div id="profile-msg" class="form-success hidden"></div>
+            <button class="btn btn-primary mt-4" onclick="saveProfile()">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: ADMIN DASHBOARD
+================================================================ -->
+<div class="page" id="page-admin">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">Admin</div>
+      <div class="sidebar-item active" onclick="adminTab('overview',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </div>
+      <div class="sidebar-item" onclick="adminTab('assets',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14,2 14,8 20,8"/></svg>
+        Manage Assets
+      </div>
+      <div class="sidebar-item" onclick="adminTab('upload',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload Asset
+      </div>
+      <div class="sidebar-item" onclick="adminTab('users',this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Manage Users
+      </div>
+      <div class="sidebar-item" onclick="navigate('home')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        Back to Site
+      </div>
+      <div class="sidebar-item" style="color:var(--red)" onclick="doLogout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </div>
+    </aside>
+    <main class="dashboard-main">
+      <!-- Admin Overview -->
+      <div id="admin-overview">
+        <div class="dash-header">
+          <div class="dash-title">Admin Dashboard</div>
+          <div class="dash-subtitle">Site-wide statistics and management.</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-card-label">Total Assets</div>
+            <div class="stat-card-value" id="admin-asset-count">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Total Users</div>
+            <div class="stat-card-value" id="admin-user-count">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Total Downloads</div>
+            <div class="stat-card-value" id="admin-dl-count">0</div>
+          </div>
+        </div>
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <div class="dash-panel-title">Top Assets by Downloads</div>
+          </div>
+          <div class="dash-panel-body" id="admin-top-assets"></div>
+        </div>
+      </div>
+      <!-- Admin Assets Table -->
+      <div id="admin-assets" class="hidden">
+        <div class="dash-header flex justify-between items-center" style="display:flex;align-items:baseline;justify-content:space-between">
+          <div>
+            <div class="dash-title">Manage Assets</div>
+            <div class="dash-subtitle">Edit or remove assets from the library.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="adminTab('upload',document.querySelector('.sidebar-item:nth-child(4)'))">+ Upload New</button>
+        </div>
+        <div class="dash-panel">
+          <div class="dash-panel-body" id="admin-assets-table"></div>
+        </div>
+      </div>
+      <!-- Upload Form -->
+      <div id="admin-upload" class="hidden">
+        <div class="dash-header">
+          <div class="dash-title" id="upload-form-title">Upload New Asset</div>
+          <div class="dash-subtitle">Add a new asset to the library.</div>
+        </div>
+        <div class="dash-panel" style="max-width:560px">
+          <div class="dash-panel-body" style="padding:24px">
+            <input type="hidden" id="edit-asset-id" value="" />
+            <div class="form-group">
+              <label class="form-label">Asset Title *</label>
+              <input class="form-input" id="up-title" type="text" placeholder="e.g. Cinematic Whoosh" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select class="form-input" id="up-category">
+                <option value="">Select category…</option>
+                <option>Sound Effects</option>
+                <option>Transitions</option>
+                <option>Video Overlays</option>
+                <option>Background Music</option>
+                <option>Motion Graphics</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <textarea class="form-input" id="up-desc" placeholder="Describe the asset…"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">File Size</label>
+              <input class="form-input" id="up-size" type="text" placeholder="e.g. 2.4 MB" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tags <span class="text-muted">(comma separated)</span></label>
+              <input class="form-input" id="up-tags" type="text" placeholder="cinematic, whoosh, transition" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Audio Preview URL <span class="text-muted">(optional, for sound assets)</span></label>
+              <input class="form-input" id="up-preview" type="text" placeholder="https://…" />
+            </div>
+            <div class="upload-zone" id="upload-zone">
+              <input type="file" onchange="handleFileSelect(this)" />
+              <div class="upload-zone-icon">📁</div>
+              <div class="upload-zone-text" id="upload-zone-text">Drag & drop file or click to browse</div>
+            </div>
+            <div id="up-error" class="form-error hidden mt-2"></div>
+            <div class="flex gap-3 mt-4">
+              <button class="btn btn-primary" onclick="submitAsset()">Save Asset</button>
+              <button class="btn btn-ghost" onclick="resetUploadForm()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Admin Users -->
+      <div id="admin-users" class="hidden">
+        <div class="dash-header">
+          <div class="dash-title">Manage Users</div>
+          <div class="dash-subtitle">View and manage registered accounts.</div>
+        </div>
+        <div class="dash-panel">
+          <div class="dash-panel-body" id="admin-users-table"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ================================================================
+     JAVASCRIPT APPLICATION
+================================================================ -->
+<script>
+/* ================================================================
+   DATA STORE — localStorage-backed DB simulation
+================================================================ */
+
+// Category metadata
+const CATEGORIES = [
+  { name: 'Sound Effects',    icon: '🔊', color: '#6366f1', bg: 'rgba(99,102,241,0.15)' },
+  { name: 'Transitions',      icon: '🎬', color: '#22d3a0', bg: 'rgba(34,211,160,0.15)' },
+  { name: 'Video Overlays',   icon: '🎞️', color: '#f59e0b', bg: 'rgba(245,158,11,0.15)' },
+  { name: 'Background Music', icon: '🎵', color: '#f43f5e', bg: 'rgba(244,63,94,0.15)'  },
+  { name: 'Motion Graphics',  icon: '✨', color: '#a78bfa', bg: 'rgba(167,139,250,0.15)' },
+];
+
+// Default seed data
+const SEED_ASSETS = [
+  { id:'a1', title:'Cinematic Whoosh', category:'Sound Effects', description:'A powerful cinematic camera whoosh perfect for transitions and dynamic cuts.', size:'1.2 MB', tags:['cinematic','whoosh','transition'], downloads:347, previewUrl:'', createdAt: Date.now()-1000*3600*24*10 },
+  { id:'a2', title:'Deep Bass Impact', category:'Sound Effects', description:'Hard-hitting bass impact with sub-frequency rumble for impactful moments.', size:'840 KB', tags:['bass','impact','deep'], downloads:512, previewUrl:'', createdAt: Date.now()-1000*3600*24*9 },
+  { id:'a3', title:'Glitch Transition Pack', category:'Transitions', description:'6 unique glitch-style transitions with RGB split and chromatic aberration effects.', size:'45 MB', tags:['glitch','rgb','transition'], downloads:289, previewUrl:'', createdAt: Date.now()-1000*3600*24*8 },
+  { id:'a4', title:'Smooth Slide Transitions', category:'Transitions', description:'Buttery smooth slide transitions in all 4 directions with easing curves.', size:'22 MB', tags:['slide','smooth','clean'], downloads:634, previewUrl:'', createdAt: Date.now()-1000*3600*24*7 },
+  { id:'a5', title:'Light Leaks Overlay', category:'Video Overlays', description:'Organic film-style light leaks in warm tones for an authentic vintage feel.', size:'180 MB', tags:['light leak','vintage','film'], downloads:198, previewUrl:'', createdAt: Date.now()-1000*3600*24*6 },
+  { id:'a6', title:'Particle Rain Overlay', category:'Video Overlays', description:'Looping particle rain overlay in 4K resolution, perfect for mood setting.', size:'320 MB', tags:['particles','rain','loop'], downloads:156, previewUrl:'', createdAt: Date.now()-1000*3600*24*5 },
+  { id:'a7', title:'Epic Cinematic Score', category:'Background Music', description:'Orchestral cinematic background music with building tension and epic resolution.', size:'8.4 MB', tags:['orchestral','cinematic','epic'], downloads:421, previewUrl:'', createdAt: Date.now()-1000*3600*24*4 },
+  { id:'a8', title:'Lo-Fi Chill Beats', category:'Background Music', description:'Relaxed lo-fi hip hop beats perfect for chill vlogs and lifestyle content.', size:'6.2 MB', tags:['lofi','chill','vlog'], downloads:789, previewUrl:'', createdAt: Date.now()-1000*3600*24*3 },
+  { id:'a9', title:'Neon Text Animations', category:'Motion Graphics', description:'10 neon-style animated text presets with glow effects and flicker animations.', size:'55 MB', tags:['neon','text','animation'], downloads:267, previewUrl:'', createdAt: Date.now()-1000*3600*24*2 },
+  { id:'a10', title:'Lower Third Pack', category:'Motion Graphics', description:'15 modern lower third templates in various styles for professional presentations.', size:'38 MB', tags:['lower third','text','title'], downloads:445, previewUrl:'', createdAt: Date.now()-1000*3600*24*1 },
+  { id:'a11', title:'UI Click Sounds', category:'Sound Effects', description:'10 crisp UI interface sounds — clicks, toggles, and notification chimes.', size:'560 KB', tags:['ui','click','interface'], downloads:312, previewUrl:'', createdAt: Date.now() },
+  { id:'a12', title:'Zoom Transition Pack', category:'Transitions', description:'Dynamic zoom in/out transitions with motion blur, great for action content.', size:'29 MB', tags:['zoom','action','dynamic'], downloads:378, previewUrl:'', createdAt: Date.now() },
+];
+
+const SEED_ADMIN = { id:'admin', email:'admin@mainedit.com', password:'admin123', name:'Admin', role:'admin', downloads:[], createdAt: Date.now()-1000*3600*24*30 };
+
+// ── DB helpers ──────────────────────────────────────────────────────
+
+function dbGet(key, fallback = null) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+}
+function dbSet(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+function initDB() {
+  // Assets
+  if (!dbGet('me_assets')) dbSet('me_assets', SEED_ASSETS);
+  // Users
+  if (!dbGet('me_users')) dbSet('me_users', [SEED_ADMIN]);
+}
+
+function getAssets()  { return dbGet('me_assets', []); }
+function getUsers()   { return dbGet('me_users',  []); }
+function saveAssets(a){ dbSet('me_assets', a); }
+function saveUsers(u) { dbSet('me_users',  u); }
+
+function totalDownloads() { return getAssets().reduce((s,a)=>s+a.downloads,0); }
+
+/* ================================================================
+   AUTHENTICATION
+================================================================ */
+
+let currentUser = dbGet('me_session', null);
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+  errEl.classList.add('hidden');
+
+  if (!email || !pass) { showErr(errEl,'Please fill all fields.'); return; }
+
+  const users = getUsers();
+  const user  = users.find(u => u.email.toLowerCase() === email);
+
+  if (!user || user.password !== pass) {
+    showErr(errEl,'Invalid email or password.');
+    return;
+  }
+
+  currentUser = user;
+  dbSet('me_session', user);
+  updateNavAuth();
+  showToast('success','Signed in successfully!');
+  navigate(user.role === 'admin' ? 'admin' : 'dashboard');
+}
+
+function doRegister() {
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('reg-pass').value;
+  const errEl = document.getElementById('reg-error');
+  errEl.classList.add('hidden');
+
+  if (!name || !email || !pass) { showErr(errEl,'Please fill all fields.'); return; }
+  if (pass.length < 6)          { showErr(errEl,'Password must be at least 6 characters.'); return; }
+  if (!/\S+@\S+\.\S+/.test(email)) { showErr(errEl,'Invalid email format.'); return; }
+
+  const users = getUsers();
+  if (users.find(u => u.email.toLowerCase() === email)) {
+    showErr(errEl,'An account with this email already exists.'); return;
+  }
+
+  const newUser = {
+    id: 'u_' + Date.now(),
+    email, password: pass, name,
+    role: 'user',
+    downloads: [],
+    createdAt: Date.now()
+  };
+  users.push(newUser);
+  saveUsers(users);
+  currentUser = newUser;
+  dbSet('me_session', newUser);
+  updateNavAuth();
+  showToast('success','Account created! Welcome to Main Edit.');
+  navigate('dashboard');
+}
+
+function doLogout() {
+  currentUser = null;
+  dbSet('me_session', null);
+  updateNavAuth();
+  showToast('success','Signed out.');
+  navigate('home');
+}
+
+function requireAuth(role = 'user') {
+  if (!currentUser) { navigate('login'); return false; }
+  if (role === 'admin' && currentUser.role !== 'admin') { navigate('dashboard'); return false; }
+  return true;
+}
+
+function updateNavAuth() {
+  const authBtns = document.getElementById('nav-auth-btns');
+  const userMenu = document.getElementById('nav-user-menu');
+  const avatar   = document.getElementById('nav-avatar');
+  const dashBtn  = document.getElementById('nav-dash-btn');
+
+  if (currentUser) {
+    authBtns.classList.add('hidden');
+    userMenu.classList.remove('hidden');
+    avatar.textContent = currentUser.name.charAt(0).toUpperCase();
+    dashBtn.textContent = currentUser.role === 'admin' ? 'Admin' : 'Dashboard';
+  } else {
+    authBtns.classList.remove('hidden');
+    userMenu.classList.add('hidden');
+  }
+}
+
+/* ================================================================
+   NAVIGATION / ROUTING
+================================================================ */
+
+let currentPage = 'home';
+let searchQuery = '';
+
+function navigate(page) {
+  // Guard admin/dashboard access
+  if (page === 'dashboard' && !currentUser) { navigate('login'); return; }
+  if (page === 'admin' && (!currentUser || currentUser.role !== 'admin')) { navigate('login'); return; }
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) { el.classList.add('active'); currentPage = page; }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Page-specific setup
+  if (page === 'home')      renderHome();
+  if (page === 'browse')    renderBrowse();
+  if (page === 'categories') renderCategories();
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'admin')     renderAdmin();
+}
+
+/* ================================================================
+   SEARCH
+================================================================ */
+
+function handleSearch(q) {
+  searchQuery = q.trim().toLowerCase();
+  if (currentPage !== 'browse') navigate('browse');
+  else renderBrowse();
+}
+
+/* ================================================================
+   RENDER: HOME
+================================================================ */
+
+function renderHome() {
+  const assets = getAssets();
+  // Stats
+  document.getElementById('stat-assets').textContent    = assets.length;
+  document.getElementById('stat-downloads').textContent = totalDownloads().toLocaleString();
+  document.getElementById('stat-users').textContent     = getUsers().filter(u=>u.role!=='admin').length;
+
+  // Categories
+  const catEl = document.getElementById('home-cats');
+  catEl.innerHTML = CATEGORIES.map(cat => {
+    const count = assets.filter(a => a.category === cat.name).length;
+    return `<div class="cat-card" onclick="filterByCategory('${cat.name}')">
+      <div class="cat-icon" style="background:${cat.bg};color:${cat.color}">${cat.icon}</div>
+      <div class="cat-name">${cat.name}</div>
+      <div class="cat-count">${count} assets</div>
+    </div>`;
+  }).join('');
+
+  // Featured assets (top 6 by downloads)
+  const featured = [...assets].sort((a,b)=>b.downloads-a.downloads).slice(0,6);
+  document.getElementById('home-assets').innerHTML = featured.map(renderAssetCard).join('');
+}
+
+function filterByCategory(cat) {
+  searchQuery = '';
+  document.getElementById('nav-search').value = '';
+  navigate('browse');
+  // Set filter after render
+  setTimeout(() => {
+    const chip = document.querySelector(`.filter-chip[data-cat="${cat}"]`);
+    if (chip) chip.click();
+  }, 50);
+}
+
+/* ================================================================
+   RENDER: BROWSE
+================================================================ */
+
+let activeFilter = 'All';
+
+function renderBrowse() {
+  const assets = getAssets();
+
+  // Filter chips
+  const filtersEl = document.getElementById('browse-filters');
+  const cats = ['All', ...CATEGORIES.map(c=>c.name)];
+  filtersEl.innerHTML = cats.map(c =>
+    `<div class="filter-chip${c===activeFilter?' active':''}" data-cat="${c}" onclick="setFilter('${c}')">${c}</div>`
+  ).join('') +
+  `<select class="sort-select" onchange="handleSort(this.value)">
+    <option value="downloads">Most Downloaded</option>
+    <option value="newest">Newest First</option>
+    <option value="az">A – Z</option>
+  </select>`;
+
+  let filtered = assets;
+  if (activeFilter !== 'All') filtered = filtered.filter(a => a.category === activeFilter);
+  if (searchQuery) filtered = filtered.filter(a =>
+    a.title.toLowerCase().includes(searchQuery) ||
+    a.description.toLowerCase().includes(searchQuery) ||
+    (a.tags||[]).some(t => t.toLowerCase().includes(searchQuery))
+  );
+  filtered = filtered.sort((a,b) => b.downloads - a.downloads);
+
+  document.getElementById('browse-count').textContent = filtered.length;
+  const grid  = document.getElementById('browse-grid');
+  const empty = document.getElementById('browse-empty');
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+  } else {
+    empty.classList.add('hidden');
+    grid.innerHTML = filtered.map(renderAssetCard).join('');
+  }
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  renderBrowse();
+}
+
+function handleSort(val) {
+  const assets = getAssets();
+  let filtered = assets;
+  if (activeFilter !== 'All') filtered = filtered.filter(a => a.category === activeFilter);
+  if (searchQuery) filtered = filtered.filter(a => a.title.toLowerCase().includes(searchQuery));
+  if (val === 'downloads') filtered.sort((a,b) => b.downloads - a.downloads);
+  if (val === 'newest')    filtered.sort((a,b) => b.createdAt - a.createdAt);
+  if (val === 'az')        filtered.sort((a,b) => a.title.localeCompare(b.title));
+  document.getElementById('browse-grid').innerHTML = filtered.map(renderAssetCard).join('');
+}
+
+/* ================================================================
+   RENDER: CATEGORIES
+================================================================ */
+
+function renderCategories() {
+  const assets = getAssets();
+  document.getElementById('full-cats').innerHTML = CATEGORIES.map(cat => {
+    const count = assets.filter(a => a.category === cat.name).length;
+    return `<div class="cat-card" onclick="filterByCategory('${cat.name}')" style="padding:28px 20px">
+      <div class="cat-icon" style="width:56px;height:56px;font-size:1.8rem;background:${cat.bg};color:${cat.color}">${cat.icon}</div>
+      <div class="cat-name" style="font-size:1rem;margin-top:12px">${cat.name}</div>
+      <div class="cat-count">${count} assets</div>
+    </div>`;
+  }).join('');
+}
+
+/* ================================================================
+   ASSET CARD HTML
+================================================================ */
+
+function renderAssetCard(asset) {
+  const cat  = CATEGORIES.find(c=>c.name===asset.category)||CATEGORIES[0];
+  const isAudio = asset.category === 'Sound Effects' || asset.category === 'Background Music';
+  return `<div class="asset-card" onclick="openAsset('${asset.id}')">
+    <div class="asset-thumb" style="background:${cat.bg}">
+      <span>${cat.icon}</span>
+      <span class="asset-cat-badge">${asset.category}</span>
+    </div>
+    <div class="asset-card-body">
+      <div class="asset-title">${escHtml(asset.title)}</div>
+      <div class="asset-desc">${escHtml(asset.description)}</div>
+      ${isAudio ? `<div class="waveform paused" id="wv-${asset.id}">${Array(18).fill(0).map((_,i)=>`<div class="waveform-bar" style="height:${8+Math.sin(i*0.8)*8+Math.random()*10}px"></div>`).join('')}</div>` : ''}
+      <div class="asset-meta">
+        <span class="asset-size">📦 ${asset.size}</span>
+        <span class="asset-downloads">⬇ ${asset.downloads.toLocaleString()}</span>
+        <div class="asset-actions">
+          ${isAudio ? `<button class="btn btn-ghost btn-sm btn-icon" title="Preview" onclick="event.stopPropagation();togglePreview('${asset.id}')">▶</button>` : ''}
+          <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();downloadAsset('${asset.id}')">Download</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ================================================================
+   ASSET DETAIL MODAL
+================================================================ */
+
+function openAsset(id) {
+  const asset = getAssets().find(a => a.id === id);
+  if (!asset) return;
+  const cat = CATEGORIES.find(c=>c.name===asset.category)||CATEGORIES[0];
+  const isAudio = asset.category==='Sound Effects'||asset.category==='Background Music';
+  const tags = (asset.tags||[]).map(t=>`<span class="detail-chip">#${t}</span>`).join('');
+
+  // Comments
+  const comments = dbGet('me_comments_'+id, []);
+  const commentsHtml = comments.length
+    ? comments.map(c=>`<div class="comment-item">
+        <div class="comment-meta"><span class="comment-author">${escHtml(c.author)}</span><span>${timeAgo(c.ts)}</span></div>
+        <div class="comment-text">${escHtml(c.text)}</div>
+      </div>`).join('')
+    : '<p class="text-muted text-sm">No comments yet. Be the first!</p>';
+
+  document.getElementById('modal-title').textContent = asset.title;
+  document.getElementById('modal-body').innerHTML = `
+    <div class="detail-thumb" style="background:${cat.bg}">${cat.icon}</div>
+    <div class="detail-meta-row">
+      <span class="detail-chip badge badge-accent">${asset.category}</span>
+      <span class="detail-chip">📦 ${asset.size}</span>
+      <span class="detail-chip">⬇ ${asset.downloads.toLocaleString()} downloads</span>
+    </div>
+    ${tags ? `<div class="detail-meta-row">${tags}</div>` : ''}
+    <div class="detail-desc">${escHtml(asset.description)}</div>
+    ${isAudio ? `
+    <div class="audio-player">
+      <button class="play-btn" id="modal-play-btn" onclick="toggleModalAudio('${id}')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+      </button>
+      <div class="audio-progress-wrap">
+        <div class="audio-track-name">${escHtml(asset.title)}</div>
+        <div class="audio-progress"><div class="audio-progress-bar" id="modal-prog" style="width:0%"></div></div>
+        <div class="audio-time" id="modal-time">0:00 / 0:30</div>
+      </div>
+    </div>` : ''}
+    <div class="comments-section">
+      <div style="font-family:var(--font-display);font-weight:700;font-size:.9rem;margin-bottom:10px">Comments</div>
+      <div id="modal-comments">${commentsHtml}</div>
+      ${currentUser ? `<div class="comment-form">
+        <input type="text" id="comment-input-${id}" placeholder="Add a comment…" onkeydown="if(event.key==='Enter')postComment('${id}')" />
+        <button class="btn btn-primary btn-sm" onclick="postComment('${id}')">Post</button>
+      </div>` : `<p class="text-sm text-muted mt-2"><a style="color:var(--accent-bright);cursor:pointer" onclick="closeAssetModal();navigate('login')">Sign in</a> to comment.</p>`}
+    </div>
+  `;
+  document.getElementById('modal-footer').innerHTML = `
+    <button class="btn btn-primary" onclick="downloadAsset('${id}');closeAssetModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Asset
+    </button>
+    <button class="btn btn-ghost" onclick="closeAssetModal()">Close</button>
+  `;
+  document.getElementById('asset-modal').classList.add('open');
+}
+
+function closeAssetModal() {
+  document.getElementById('asset-modal').classList.remove('open');
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('asset-modal')) closeAssetModal();
+}
+
+// Simulated audio progress
+let audioTimers = {};
+function toggleModalAudio(id) {
+  const btn  = document.getElementById('modal-play-btn');
+  const prog = document.getElementById('modal-prog');
+  const time = document.getElementById('modal-time');
+  if (!btn) return;
+
+  if (audioTimers[id]) {
+    clearInterval(audioTimers[id]);
+    delete audioTimers[id];
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>';
+    return;
+  }
+
+  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="white"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+  let pct = 0;
+  const dur = 30;
+  audioTimers[id] = setInterval(() => {
+    pct = Math.min(pct + (100/(dur*10)), 100);
+    if (prog) prog.style.width = pct + '%';
+    const elapsed = Math.round(pct * dur / 100);
+    if (time) time.textContent = `${fmtTime(elapsed)} / ${fmtTime(dur)}`;
+    if (pct >= 100) {
+      clearInterval(audioTimers[id]);
+      delete audioTimers[id];
+      if (btn) btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>';
+      if (prog) prog.style.width = '0%';
+    }
+  }, 100);
+}
+function fmtTime(s) { return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
+
+function togglePreview(id) {
+  const wv = document.getElementById('wv-'+id);
+  if (!wv) return;
+  wv.classList.toggle('paused');
+}
+
+/* ================================================================
+   DOWNLOAD ASSET
+================================================================ */
+
+function downloadAsset(id) {
+  if (!currentUser) { navigate('login'); showToast('error','Please sign in to download assets.'); return; }
+
+  const assets = getAssets();
+  const idx    = assets.findIndex(a => a.id === id);
+  if (idx < 0) return;
+
+  // Increment download count
+  assets[idx].downloads++;
+  saveAssets(assets);
+
+  // Track in user record
+  const users = getUsers();
+  const uIdx  = users.findIndex(u => u.id === currentUser.id);
+  if (uIdx >= 0) {
+    if (!users[uIdx].downloads) users[uIdx].downloads = [];
+    users[uIdx].downloads.unshift({ assetId: id, ts: Date.now() });
+    if (users[uIdx].downloads.length > 50) users[uIdx].downloads.pop();
+    saveUsers(users);
+    currentUser = users[uIdx];
+    dbSet('me_session', currentUser);
+  }
+
+  showToast('success', `"${assets[idx].title}" downloaded!`);
+
+  // Refresh current page stats if open
+  if (currentPage === 'home')   renderHome();
+  if (currentPage === 'browse') renderBrowse();
+}
+
+/* ================================================================
+   COMMENTS
+================================================================ */
+
+function postComment(assetId) {
+  const input = document.getElementById('comment-input-'+assetId);
+  if (!input || !input.value.trim()) return;
+  const text = input.value.trim();
+  const key = 'me_comments_'+assetId;
+  const comments = dbGet(key,[]);
+  comments.push({ author: currentUser.name, text, ts: Date.now() });
+  dbSet(key, comments);
+  input.value = '';
+  // Refresh comments list
+  const el = document.getElementById('modal-comments');
+  if (el) el.innerHTML = comments.map(c=>`<div class="comment-item">
+    <div class="comment-meta"><span class="comment-author">${escHtml(c.author)}</span><span>${timeAgo(c.ts)}</span></div>
+    <div class="comment-text">${escHtml(c.text)}</div>
+  </div>`).join('');
+  showToast('success','Comment posted!');
+}
+
+/* ================================================================
+   RENDER: USER DASHBOARD
+================================================================ */
+
+function renderDashboard() {
+  if (!currentUser) return;
+  document.getElementById('dash-welcome').textContent = `Welcome back, ${currentUser.name}!`;
+  document.getElementById('user-dl-count').textContent = (currentUser.downloads||[]).length;
+  document.getElementById('user-asset-count').textContent = getAssets().length;
+
+  // Recent downloads table
+  const dl = (currentUser.downloads||[]).slice(0,5);
+  const assets = getAssets();
+  const rdEl = document.getElementById('recent-downloads-table');
+  if (dl.length === 0) {
+    rdEl.innerHTML = '<div class="empty-state" style="padding:30px"><div class="empty-state-icon">📁</div><p>No downloads yet. <a style="color:var(--accent-bright);cursor:pointer" onclick="navigate(\'browse\')">Browse assets →</a></p></div>';
+  } else {
+    rdEl.innerHTML = `<table><thead><tr><th>Asset</th><th>Category</th><th>Downloaded</th></tr></thead><tbody>
+      ${dl.map(d => {
+        const a = assets.find(x=>x.id===d.assetId);
+        return a ? `<tr>
+          <td><b>${escHtml(a.title)}</b></td>
+          <td><span class="badge badge-accent">${a.category}</span></td>
+          <td class="text-muted text-sm">${timeAgo(d.ts)}</td>
+        </tr>` : '';
+      }).join('')}
+    </tbody></table>`;
+  }
+
+  // Downloads grid
+  const dlIds = [...new Set((currentUser.downloads||[]).map(d=>d.assetId))];
+  const dlAssets = dlIds.map(id => assets.find(a=>a.id===id)).filter(Boolean);
+  const dlGrid = document.getElementById('user-downloads-grid');
+  const dlEmpty = document.getElementById('user-dl-empty');
+  if (dlAssets.length === 0) {
+    dlGrid.innerHTML = '';
+    dlEmpty.classList.remove('hidden');
+  } else {
+    dlEmpty.classList.add('hidden');
+    dlGrid.innerHTML = dlAssets.map(renderAssetCard).join('');
+  }
+
+  // Profile
+  document.getElementById('profile-name').value  = currentUser.name;
+  document.getElementById('profile-email').value = currentUser.email;
+}
+
+function saveProfile() {
+  const name    = document.getElementById('profile-name').value.trim();
+  const newpass = document.getElementById('profile-newpass').value;
+  const msgEl   = document.getElementById('profile-msg');
+
+  if (!name) { msgEl.textContent='Name cannot be empty'; msgEl.className='form-error'; return; }
+
+  const users = getUsers();
+  const idx   = users.findIndex(u=>u.id===currentUser.id);
+  if (idx<0) return;
+
+  users[idx].name = name;
+  if (newpass.length >= 6) users[idx].password = newpass;
+  else if (newpass.length > 0 && newpass.length < 6) { msgEl.textContent='New password must be ≥6 chars'; msgEl.className='form-error'; return; }
+
+  saveUsers(users);
+  currentUser = users[idx];
+  dbSet('me_session', currentUser);
+  updateNavAuth();
+
+  msgEl.textContent='Changes saved!'; msgEl.className='form-success';
+  setTimeout(()=>msgEl.textContent='',3000);
+  showToast('success','Profile updated.');
+}
+
+function dashTab(tab, el) {
+  document.querySelectorAll('#page-dashboard .sidebar-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  ['overview','downloads','profile'].forEach(t => {
+    document.getElementById('dash-'+t).classList.toggle('hidden', t!==tab);
+  });
+}
+
+/* ================================================================
+   RENDER: ADMIN
+================================================================ */
+
+function renderAdmin() {
+  const assets = getAssets();
+  const users  = getUsers();
+
+  document.getElementById('admin-asset-count').textContent = assets.length;
+  document.getElementById('admin-user-count').textContent  = users.filter(u=>u.role!=='admin').length;
+  document.getElementById('admin-dl-count').textContent    = totalDownloads().toLocaleString();
+
+  // Top assets
+  const top = [...assets].sort((a,b)=>b.downloads-a.downloads).slice(0,5);
+  document.getElementById('admin-top-assets').innerHTML = `<table><thead><tr><th>Title</th><th>Category</th><th>Downloads</th><th>Size</th></tr></thead><tbody>
+    ${top.map(a=>`<tr>
+      <td><b>${escHtml(a.title)}</b></td>
+      <td><span class="badge badge-accent">${a.category}</span></td>
+      <td>${a.downloads.toLocaleString()}</td>
+      <td class="text-muted">${a.size}</td>
+    </tr>`).join('')}
+  </tbody></table>`;
+
+  // Assets table
+  document.getElementById('admin-assets-table').innerHTML = `<table><thead><tr><th>Title</th><th>Category</th><th>Downloads</th><th>Actions</th></tr></thead><tbody>
+    ${assets.map(a=>`<tr>
+      <td><b>${escHtml(a.title)}</b></td>
+      <td><span class="badge badge-accent">${a.category}</span></td>
+      <td>${a.downloads.toLocaleString()}</td>
+      <td><div class="flex gap-2">
+        <button class="btn btn-ghost btn-sm" onclick="editAsset('${a.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteAsset('${a.id}')">Delete</button>
+      </div></td>
+    </tr>`).join('')}
+  </tbody></table>`;
+
+  // Users table
+  document.getElementById('admin-users-table').innerHTML = `<table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Downloads</th><th>Joined</th><th>Actions</th></tr></thead><tbody>
+    ${users.map(u=>`<tr>
+      <td><b>${escHtml(u.name)}</b></td>
+      <td class="text-secondary">${escHtml(u.email)}</td>
+      <td><span class="badge ${u.role==='admin'?'badge-amber':'badge-green'}">${u.role}</span></td>
+      <td>${(u.downloads||[]).length}</td>
+      <td class="text-muted text-sm">${new Date(u.createdAt).toLocaleDateString()}</td>
+      <td>${u.role!=='admin'?`<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">Remove</button>`:'<span class="text-muted text-sm">—</span>'}</td>
+    </tr>`).join('')}
+  </tbody></table>`;
+}
+
+function adminTab(tab, el) {
+  document.querySelectorAll('#page-admin .sidebar-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  ['overview','assets','upload','users'].forEach(t => {
+    document.getElementById('admin-'+t).classList.toggle('hidden', t!==tab);
+  });
+  if (tab==='overview'||tab==='assets'||tab==='users') renderAdmin();
+}
+
+/* ================================================================
+   ADMIN: ASSET CRUD
+================================================================ */
+
+function submitAsset() {
+  const title    = document.getElementById('up-title').value.trim();
+  const category = document.getElementById('up-category').value;
+  const desc     = document.getElementById('up-desc').value.trim();
+  const size     = document.getElementById('up-size').value.trim();
+  const tags     = document.getElementById('up-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const preview  = document.getElementById('up-preview').value.trim();
+  const editId   = document.getElementById('edit-asset-id').value;
+  const errEl    = document.getElementById('up-error');
+  errEl.classList.add('hidden');
+
+  if (!title || !category) { showErr(errEl,'Title and category are required.'); return; }
+
+  const assets = getAssets();
+
+  if (editId) {
+    // Update existing
+    const idx = assets.findIndex(a=>a.id===editId);
+    if (idx>=0) {
+      assets[idx] = { ...assets[idx], title, category, description:desc||'', size:size||'Unknown', tags, previewUrl:preview };
+      saveAssets(assets);
+      showToast('success','Asset updated!');
+    }
+  } else {
+    // Create new
+    assets.push({
+      id: 'a_'+Date.now(),
+      title, category,
+      description: desc||'',
+      size: size||'Unknown',
+      tags, previewUrl: preview,
+      downloads: 0,
+      createdAt: Date.now()
+    });
+    saveAssets(assets);
+    showToast('success','Asset uploaded!');
+  }
+
+  resetUploadForm();
+  adminTab('assets', document.querySelector('#page-admin .sidebar-item:nth-child(3)'));
+}
+
+function editAsset(id) {
+  const asset = getAssets().find(a=>a.id===id);
+  if (!asset) return;
+
+  document.getElementById('edit-asset-id').value = id;
+  document.getElementById('up-title').value       = asset.title;
+  document.getElementById('up-category').value    = asset.category;
+  document.getElementById('up-desc').value        = asset.description;
+  document.getElementById('up-size').value        = asset.size;
+  document.getElementById('up-tags').value        = (asset.tags||[]).join(', ');
+  document.getElementById('up-preview').value     = asset.previewUrl||'';
+  document.getElementById('upload-form-title').textContent = 'Edit Asset';
+
+  adminTab('upload', document.querySelector('#page-admin .sidebar-item:nth-child(4)'));
+}
+
+function deleteAsset(id) {
+  if (!confirm('Delete this asset? This cannot be undone.')) return;
+  const assets = getAssets().filter(a=>a.id!==id);
+  saveAssets(assets);
+  showToast('success','Asset deleted.');
+  renderAdmin();
+}
+
+function deleteUser(id) {
+  if (!confirm('Remove this user?')) return;
+  const users = getUsers().filter(u=>u.id!==id);
+  saveUsers(users);
+  showToast('success','User removed.');
+  renderAdmin();
+}
+
+function resetUploadForm() {
+  document.getElementById('edit-asset-id').value = '';
+  ['up-title','up-desc','up-size','up-tags','up-preview'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('up-category').value = '';
+  document.getElementById('upload-zone-text').textContent = 'Drag & drop file or click to browse';
+  document.getElementById('upload-form-title').textContent = 'Upload New Asset';
+}
+
+function handleFileSelect(input) {
+  if (input.files && input.files[0]) {
+    const f = input.files[0];
+    document.getElementById('upload-zone-text').textContent = `Selected: ${f.name}`;
+    const mb = (f.size/1024/1024).toFixed(1);
+    document.getElementById('up-size').value = mb > 0.1 ? mb+' MB' : Math.round(f.size/1024)+' KB';
+  }
+}
+
+/* ================================================================
+   TOAST NOTIFICATION
+================================================================ */
+
+function showToast(type, msg) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="toast-icon">${type==='success'?'✅':'❌'}</span><span class="toast-msg">${escHtml(msg)}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity='0'; toast.style.transform='translateY(10px)'; toast.style.transition='0.3s'; setTimeout(()=>toast.remove(),300); }, 3500);
+}
+
+/* ================================================================
+   HELPERS
+================================================================ */
+
+function showErr(el, msg) { el.textContent = msg; el.classList.remove('hidden'); }
+
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function timeAgo(ts) {
+  const diff = Date.now() - ts;
+  if (diff < 60000)   return 'just now';
+  if (diff < 3600000) return Math.floor(diff/60000)+'m ago';
+  if (diff < 86400000)return Math.floor(diff/3600000)+'h ago';
+  return Math.floor(diff/86400000)+'d ago';
+}
+
+/* ================================================================
+   KEYBOARD SHORTCUTS
+================================================================ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAssetModal();
+  if ((e.ctrlKey||e.metaKey) && e.key==='k') {
+    e.preventDefault();
+    document.getElementById('nav-search').focus();
+  }
+});
+
+/* ================================================================
+   INIT
+================================================================ */
+initDB();
+updateNavAuth();
+navigate('home');
+</script>
+</body>
+</html>
